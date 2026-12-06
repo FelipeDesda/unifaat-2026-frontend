@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 13 — Arquitetura Cloud</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../../../assets/slide.css">
+<link rel="stylesheet" href="../../../assets/slide-16x9.css">
+<link rel="stylesheet" href="../../../assets/slide-interativo.css">
+<link rel="stylesheet" href="../../../assets/slide-mensageria.css">
+<script src="../../../assets/tema.js"></script>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar" aria-label="Miniaturas dos slides">
+  <a class="sidebar-back" href="../../../index.html">← Voltar</a>
+</aside>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · capa -->
+  <section class="slide" data-eyebrow="abertura">
+    <div class="cover-top">
+      <span class="cover-uni">Unifaat</span>
+      <span class="cover-sem">2026.2</span>
+    </div>
+    <p class="cover-materia">Frontend</p>
+    <h1><span class="cover-num">13</span> - Arquitetura Cloud</h1>
+    <p class="cover-prof">Prof. Luan Lourenço</p>
+  </section>
+  <section class="slide" data-eyebrow="nuvem · o que é">
+    <h2>Nuvem é o <span class="accent">computador de outra pessoa</span></h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:310px"><svg class="fios" viewBox="0 0 1136 310" aria-hidden="true"><g class="ruim" data-de="1"><path class="fio" d="M330 55 L403 55"/><polygon class="ponta" points="403.0,55.0 391.0,61.5 391.0,48.5"/></g><g class="fila" data-de="1"><path class="fio" d="M733 55 L806 55"/><polygon class="ponta" points="806.0,55.0 794.0,61.5 794.0,48.5"/></g></svg><i class="pkt ruim" style="offset-path:path('M330 55 L403 55');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt fila" style="offset-path:path('M733 55 L806 55');--dur:1.6s;--atraso:0s" data-de="1"></i><div class="nd cli" style="left:0px;top:10px;width:330px;height:90px;" data-de="1"><b>sua equipe</b><small>precisa de servidor</small></div><div class="nd ruim" style="left:403px;top:10px;width:330px;height:90px;" data-de="1"><b>comprar</b><small>hardware · energia · rede · gente</small></div><div class="nd fila" style="left:806px;top:10px;width:330px;height:90px;" data-de="1"><b>alugar na nuvem</b><small>paga pelo uso · liga em minutos</small></div><div class="lb cons" style="left:0px;top:118px;width:1136px;text-align:center;" data-de="2">o que você gerencia:  <b>mais</b> ← → <b>menos</b></div><div class="nd cons" style="left:0px;top:150px;width:268px;height:90px;" data-de="2"><b>IaaS</b><small>máquina virtual · EC2</small></div><div class="nd prod" style="left:289px;top:150px;width:268px;height:90px;" data-de="2"><b>PaaS · containers</b><small>ECS com Fargate</small></div><div class="nd exch" style="left:578px;top:150px;width:268px;height:90px;" data-de="2"><b>FaaS · serverless</b><small>Lambda</small></div><div class="nd cli" style="left:867px;top:150px;width:268px;height:90px;" data-de="2"><b>SaaS</b><small>produto pronto</small></div><div class="lb ruim" style="left:0px;top:262px;width:1136px;text-align:center;" data-de="3">responsabilidade compartilhada: o provedor cuida <b>da</b> nuvem · você cuida do que roda <b>na</b> nuvem</div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> Nuvem é <b>servidor, disco e rede</b> de um provedor, alugados <b>pelo uso</b>, sem comprar hardware.</li><li><b>Passo 2.</b> Quanto mais à direita, <b>menos você opera</b> (e menos controla). <b>Serverless</b> é sem servidor <b>para você operar</b>.</li><li><b>Passo 3.</b> A segurança é dividida: o provedor cuida <b>da</b> nuvem; <b>você</b>, do que roda <b>na</b> nuvem (portas, senhas, permissões).</li></ol></div>
+    <p class="payoff">Nuvem é <b>o mesmo desenho</b> que vocês construíram, com outro endereço e outra conta.</p>
+  </section>
+  <section class="slide" data-eyebrow="nuvem · vocês já usam">
+    <h2>Vocês <span class="accent">já usam nuvem</span></h2>
+    <div class="w passos " data-passos="2" data-print="2"><div class="msg-stage" style="width:1136px;height:280px"><svg class="fios" viewBox="0 0 1136 280" aria-hidden="true"><g class="exch" data-de="1"><path class="fio" d="M300 65 L418 65"/><polygon class="ponta" points="418.0,65.0 406.0,71.5 406.0,58.5"/></g><g class="fila" data-de="1"><path class="fio" d="M718 65 L836 65"/><polygon class="ponta" points="836.0,65.0 824.0,71.5 824.0,58.5"/></g><g class="exch" data-de="2"><path class="fio" d="M300 215 L418 215"/><polygon class="ponta" points="418.0,215.0 406.0,221.5 406.0,208.5"/></g><g class="cli" data-de="2"><path class="fio" d="M718 215 L836 215"/><polygon class="ponta" points="836.0,215.0 824.0,221.5 824.0,208.5"/></g></svg><i class="pkt exch" style="offset-path:path('M300 65 L418 65');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt fila" style="offset-path:path('M718 65 L836 65');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt exch" style="offset-path:path('M300 215 L418 215');--dur:1.6s;--atraso:0s" data-de="2"></i><i class="pkt cli" style="offset-path:path('M718 215 L836 215');--dur:1.6s;--atraso:0s" data-de="2"></i><div class="nd cli" style="left:0px;top:20px;width:300px;height:90px;" data-de="1"><b>navegador</b><small>fe.unifaat.luantavares.com</small></div><div class="nd exch" style="left:418px;top:20px;width:300px;height:90px;" data-de="1"><b>CloudFront</b><small>cache nas bordas do mundo</small></div><div class="nd fila" style="left:836px;top:20px;width:300px;height:90px;" data-de="1"><b>S3</b><small>os arquivos do site</small></div><div class="nd prod" style="left:0px;top:170px;width:300px;height:90px;" data-de="2"><b>worker do @ia</b><small>AssistantService</small></div><div class="nd exch" style="left:418px;top:170px;width:300px;height:90px;" data-de="2"><b>AWS Bedrock</b><small>a LLM como serviço</small></div><div class="nd cli" style="left:836px;top:170px;width:300px;height:90px;" data-de="2"><b>resposta</b><small>volta ao chat</small></div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> O site da disciplina já é nuvem: <b>arquivos no S3</b>, entregues pelo <b>CloudFront</b>. Deploy = <code>s3 sync</code> + invalidação.</li><li><b>Passo 2.</b> O <code>@ia</code> do chat chama a LLM no <b>Bedrock</b>: um <b>provedor</b> (Aula 12) também é nuvem.</li></ol></div>
+    <p class="payoff">Sem dar o nome, a turma já usou <b>CDN, armazenamento e LLM</b> como serviço.</p>
+  </section>
+  <section class="slide" data-eyebrow="compose → nuvem">
+    <h2>Do <span class="accent">docker-compose</span> para a nuvem</h2>
+    <div class="w passos " data-passos="4" data-print="4"><div class="msg-stage" style="width:1136px;height:385px"><svg class="fios" viewBox="0 0 1136 385" aria-hidden="true"><g class="exch" data-de="1"><path class="fio" d="M480 35 L656 35"/><polygon class="ponta" points="656.0,35.0 644.0,41.5 644.0,28.5"/></g><g class="exch" data-de="2"><path class="fio" d="M480 130 L656 130"/><polygon class="ponta" points="656.0,130.0 644.0,136.5 644.0,123.5"/></g><g class="exch" data-de="3"><path class="fio" d="M480 225 L656 225"/><polygon class="ponta" points="656.0,225.0 644.0,231.5 644.0,218.5"/></g><g class="exch" data-de="4"><path class="fio" d="M480 320 L656 320"/><polygon class="ponta" points="656.0,320.0 644.0,326.5 644.0,313.5"/></g></svg><i class="pkt exch" style="offset-path:path('M480 35 L656 35');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt exch" style="offset-path:path('M480 130 L656 130');--dur:1.6s;--atraso:0s" data-de="2"></i><i class="pkt exch" style="offset-path:path('M480 225 L656 225');--dur:1.6s;--atraso:0s" data-de="3"></i><i class="pkt exch" style="offset-path:path('M480 320 L656 320');--dur:1.6s;--atraso:0s" data-de="4"></i><div class="nd cli" style="left:0px;top:0px;width:480px;height:70px;" data-de="1"><b>nginx + public-volume</b><small>estáticos do Vite</small></div><div class="nd exch" style="left:656px;top:0px;width:480px;height:70px;" data-de="1"><b>S3 + CloudFront</b><small>sem servidor · cache nas bordas</small></div><div class="nd prod" style="left:0px;top:95px;width:480px;height:70px;" data-de="2"><b>nodeweb · websocket · worker · mcp</b><small>5 entrypoints em containers</small></div><div class="nd exch" style="left:656px;top:95px;width:480px;height:70px;" data-de="2"><b>ECS Fargate · Lambda</b><small>você entrega a imagem</small></div><div class="nd cons" style="left:0px;top:190px;width:480px;height:70px;" data-de="3"><b>postgres · redis · elastic · rabbitmq</b><small>dados e fila</small></div><div class="nd exch" style="left:656px;top:190px;width:480px;height:70px;" data-de="3"><b>RDS · ElastiCache · OpenSearch · SQS</b><small>gerenciados pelo provedor</small></div><div class="nd ws" style="left:0px;top:285px;width:480px;height:70px;" data-de="4"><b>prometheus + grafana · .env</b><small>métricas e segredos</small></div><div class="nd exch" style="left:656px;top:285px;width:480px;height:70px;" data-de="4"><b>CloudWatch · Secrets Manager</b><small>alarmes e segredos com rotação</small></div><div class="lb cli" style="left:0px;top:358px;width:480px;text-align:center;" data-de="1">no projeto (<code>docker-compose</code>)</div><div class="lb exch" style="left:656px;top:358px;width:480px;text-align:center;" data-de="1">na nuvem (AWS)</div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button><button class="pp-b w-btn" data-i="4" aria-label="Ir ao passo 4">4</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> <b>Estáticos</b>: Nginx e volume viram <b>S3 + CloudFront</b>: sem servidor para operar, com cache nas bordas.</li><li><b>Passo 2.</b> <b>Entrypoints</b>: os containers viram <b>ECS com Fargate</b> (ou Lambda): você só entrega a imagem.</li><li><b>Passo 3.</b> <b>Dados</b>: banco, cache, busca e fila viram serviços <b>gerenciados</b>: backup e <i>failover</i> pelo provedor.</li><li><b>Passo 4.</b> <b>Operação</b>: métricas e segredos também. O <b>desenho não mudou</b>: mudou <b>quem opera</b> cada peça.</li></ol></div>
+    <p class="payoff">O websocket continua só distribuindo, o pesado continua na fila, o banco continua escondido.</p>
+  </section>
+  <section class="slide" data-eyebrow="nuvem · redes">
+    <h2>Fronteira e dados viram <span class="accent">sub-redes</span></h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:310px"><svg class="fios" viewBox="0 0 1136 310" aria-hidden="true"><g class="cli" data-de="1"><path class="fio" d="M150 155 L215 155"/><polygon class="ponta" points="215.0,155.0 203.0,161.5 203.0,148.5"/></g><g class="exch" data-de="2"><path class="fio" d="M465 155 L545 85"/><polygon class="ponta" points="545.0,85.0 540.2,97.8 531.7,88.0"/></g><g class="prod" data-de="2"><path class="fio" d="M815 85 L850 85"/><polygon class="ponta" points="850.0,85.0 838.0,91.5 838.0,78.5"/></g></svg><i class="pkt cli" style="offset-path:path('M150 155 L215 155');--dur:1.4s;--atraso:0s" data-de="1"></i><i class="pkt exch" style="offset-path:path('M465 155 L545 85');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt prod" style="offset-path:path('M815 85 L850 85');--dur:1.4s;--atraso:0s" data-de="2"></i><div class="caixa" style="left:190px;top:0px;width:300px;height:300px" data-de="1"><span class="cap">sub-rede pública · fronteira</span></div><div class="caixa" style="left:520px;top:0px;width:616px;height:300px" data-de="2"><span class="cap">sub-redes privadas · dados</span></div><div class="nd cli" style="left:0px;top:110px;width:150px;height:90px;" data-de="1"><b>internet</b></div><div class="nd exch" style="left:215px;top:110px;width:250px;height:90px;" data-de="1"><b>ALB · CloudFront</b><small>aceita da internet</small></div><div class="nd prod" style="left:545px;top:40px;width:270px;height:90px;" data-de="2"><b>API · websocket</b><small>SG: só aceita o ALB</small></div><div class="nd cons" style="left:850px;top:40px;width:266px;height:90px;" data-de="2"><b>RDS · Redis · OpenSearch</b><small>SG: só aceita a API</small></div><div class="nd ruim" style="left:545px;top:170px;width:571px;height:90px;" data-de="3"><b>banco em sub-rede pública</b><small>é o <code>ports: 5432:5432</code> esquecido no compose</small></div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> A <b>fronteira</b> (<code>edge-network</code>) vira a <b>sub-rede pública</b>: só o balanceador aceita a internet.</li><li><b>Passo 2.</b> Os <b>dados</b> (<code>data-network</code>) viram <b>sub-redes privadas</b>; o <b>Security Group</b> do banco só aceita o da aplicação.</li><li><b>Passo 3.</b> Banco em sub-rede pública é o <code>ports:</code> esquecido: <b>configuração do cliente</b>, não falha do provedor.</li></ol></div>
+    <p class="payoff">A mesma regra da Prova 2: <b>banco escondido</b>; só a ponte conversa com ele.</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade">
+    <h2>Escalar: <span class="accent">vertical</span> × <span class="accent">horizontal</span></h2>
+    <div class="w passos " data-passos="2" data-print="2"><div class="msg-stage" style="width:1136px;height:360px"><svg class="fios" viewBox="0 0 1136 360" aria-hidden="true"><g class="prod" data-de="1"><path class="fio" d="M460 65 L676 65"/><polygon class="ponta" points="676.0,65.0 664.0,71.5 664.0,58.5"/></g><g class="cli" data-de="2"><path class="fio" d="M170 235 L260 235"/><polygon class="ponta" points="260.0,235.0 248.0,241.5 248.0,228.5"/></g><g class="exch" data-de="2"><path class="fio" d="M460 235 L760 177"/><polygon class="ponta" points="760.0,177.0 749.5,185.7 747.0,172.9"/></g><g class="exch" data-de="2"><path class="fio" d="M460 235 L760 247"/><polygon class="ponta" points="760.0,247.0 747.7,253.0 748.3,240.0"/></g><g class="exch" data-de="2"><path class="fio" d="M460 235 L760 317"/><polygon class="ponta" points="760.0,317.0 746.7,320.1 750.1,307.6"/></g></svg><i class="pkt prod" style="offset-path:path('M460 65 L676 65');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt cli" style="offset-path:path('M170 235 L260 235');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt exch" style="offset-path:path('M460 235 L760 177');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt exch" style="offset-path:path('M460 235 L760 247');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt exch" style="offset-path:path('M460 235 L760 317');--dur:1.4s;--atraso:0s" data-de="2"></i><div class="nd cli" style="left:0px;top:20px;width:460px;height:90px;" data-de="1"><b>1 servidor</b><small>2 vCPU</small></div><div class="nd prod" style="left:676px;top:20px;width:460px;height:90px;" data-de="1"><b>1 servidor MAIOR</b><small>64 vCPU · simples, mas tem teto e é ponto único de falha</small></div><div class="nd cli" style="left:0px;top:190px;width:170px;height:90px;" data-de="2"><b>usuários</b></div><div class="nd exch" style="left:260px;top:190px;width:200px;height:90px;" data-de="2"><b>balanceador</b></div><div class="nd prod" style="left:760px;top:150px;width:376px;height:55px;" data-de="2"><b>réplica 1</b></div><div class="nd prod" style="left:760px;top:220px;width:376px;height:55px;" data-de="2"><b>réplica 2</b></div><div class="nd prod" style="left:760px;top:290px;width:376px;height:55px;" data-de="2"><b>réplica 3</b></div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> <b>Vertical</b>: um servidor maior. Simples, não muda o código, mas <b>tem teto</b> e segue sendo <b>ponto único de falha</b>.</li><li><b>Passo 2.</b> <b>Horizontal</b>: mais réplicas atrás de um balanceador. Passa do teto, mas <b>ninguém pode guardar estado</b> numa máquina só.</li></ol></div>
+    <p class="payoff">A pergunta do arquiteto: <b>o meu sistema aguenta ter duas cópias?</b> (Engenharia de Software, Aula 13)</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade · o que já permite">
+    <h2>O que já <span class="accent">tolera réplicas</span></h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:340px"><svg class="fios" viewBox="0 0 1136 340" aria-hidden="true"><g class="ws" data-de="1"><path class="fio" d="M380 92 L230 140"/><polygon class="ponta" points="230.0,140.0 239.4,130.2 243.4,142.5"/></g><g class="exch" data-de="2"><path class="fio" d="M230 170 L380 38"/><polygon class="ponta" points="380.0,38.0 375.3,50.8 366.7,41.0"/></g><g class="exch" data-de="2"><path class="fio" d="M230 180 L380 280"/><polygon class="ponta" points="380.0,280.0 366.4,278.8 373.6,267.9"/></g><g class="ws" data-de="3"><path class="fio" d="M640 60 L820 60"/><polygon class="ponta" points="820.0,60.0 808.0,66.5 808.0,53.5"/></g><g class="ws" data-de="3"><path class="fio" d="M640 280 L820 280"/><polygon class="ponta" points="820.0,280.0 808.0,286.5 808.0,273.5"/></g></svg><i class="pkt ws" style="offset-path:path('M380 92 L230 140');--dur:1.4s;--atraso:0s" data-de="1"></i><i class="pkt exch" style="offset-path:path('M230 170 L380 38');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt exch" style="offset-path:path('M230 180 L380 280');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt ws" style="offset-path:path('M640 60 L820 60');--dur:1.4s;--atraso:0s" data-de="3"></i><i class="pkt ws" style="offset-path:path('M640 280 L820 280');--dur:1.4s;--atraso:0s" data-de="3"></i><div class="nd exch" style="left:0px;top:125px;width:230px;height:90px;" data-de="1"><b>exchange fanout</b><small>notifications</small></div><div class="nd ws" style="left:380px;top:20px;width:260px;height:80px;" data-de="1"><b>websocket #1</b><small>clientes A e B</small></div><div class="nd ws" style="left:380px;top:240px;width:260px;height:80px;" data-de="1"><b>websocket #2</b><small>clientes C e D</small></div><div class="nd cli" style="left:820px;top:20px;width:316px;height:80px;" data-de="3"><b>A e B</b></div><div class="nd cli" style="left:820px;top:240px;width:316px;height:80px;" data-de="3"><b>C e D</b></div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> Quem está no #1 manda <code>chat:message</code>: o Event <b>só publica no exchange</b>, não entrega na tela.</li><li><b>Passo 2.</b> Cada servidor tem a <b>sua fila dinâmica</b> ligada ao exchange: a cópia chega aos <b>dois</b>.</li><li><b>Passo 3.</b> Cada servidor entrega aos <b>seus</b> clientes: quem está no #2 recebe a mensagem de quem está no #1.</li></ol></div>
+    <p class="payoff">Por isso o websocket escala. O <b>JWT em cookie</b> faz o mesmo na API: <b>nenhuma sessão na memória</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade · o que impede">
+    <h2>O que <span class="accent">impede</span>: estado em memória</h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:300px"><svg class="fios" viewBox="0 0 1136 300" aria-hidden="true"><g class="fila" data-de="3"><path class="fio" d="M188 110 L480 200"/><polygon class="ponta" points="480.0,200.0 466.6,202.7 470.4,190.3"/></g><g class="fila" data-de="3"><path class="fio" d="M568 110 L568 200"/><polygon class="ponta" points="568.0,200.0 561.5,188.0 574.5,188.0"/></g><g class="fila" data-de="3"><path class="fio" d="M948 110 L660 200"/><polygon class="ponta" points="660.0,200.0 669.5,190.2 673.4,202.6"/></g></svg><i class="pkt fila" style="offset-path:path('M188 110 L480 200');--dur:1.4s;--atraso:0s" data-de="3"></i><i class="pkt fila" style="offset-path:path('M568 110 L568 200');--dur:1.4s;--atraso:0s" data-de="3"></i><i class="pkt fila" style="offset-path:path('M948 110 L660 200');--dur:1.4s;--atraso:0s" data-de="3"></i><div class="nd ws" style="left:0px;top:20px;width:376px;height:90px;" data-de="1"><b>réplica 1</b><small>askedByIp: { ip → 3 perguntas }</small></div><div class="nd ws" style="left:380px;top:20px;width:376px;height:90px;" data-de="2"><b>réplica 2</b><small>askedByIp: { ip → 3 }</small></div><div class="nd ws" style="left:760px;top:20px;width:376px;height:90px;" data-de="2"><b>réplica 3</b><small>askedByIp: { ip → 3 }</small></div><div class="lb ruim" style="left:0px;top:128px;width:1136px;text-align:center;" data-de="2" data-ate="2">o limite de 10 por minuto virou <b>até 30</b>: cada réplica conta sozinha</div><div class="nd fila" style="left:380px;top:200px;width:376px;height:90px;" data-de="3"><b>Redis</b><small>um contador por IP · TTL de 60 s</small></div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> O limite de perguntas ao <code>@ia</code> mora num <code>Map</code> na <b>memória do processo</b>: com uma réplica, funciona.</li><li><b>Passo 2.</b> Com 3 réplicas são <b>3 Maps</b>: o limite vira até <b>30 por minuto</b> e o gasto no Bedrock triplica, sem aviso.</li><li><b>Passo 3.</b> A correção: tirar o estado do processo e guardar num lugar <b>compartilhado</b>, o <b>Redis</b> que o projeto já tem.</li></ol></div>
+    <p class="payoff">Para escalar na horizontal o processo tem de ser <b>descartável</b>: nasce outro igual e <b>nada se perde</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade · fila">
+    <h2>A fila é o <span class="accent">amortecedor</span> do pico</h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:340px"><svg class="fios" viewBox="0 0 1136 340" aria-hidden="true"><g class="cli" data-de="1"><path class="fio" d="M230 160 L340 160"/><polygon class="ponta" points="340.0,160.0 328.0,166.5 328.0,153.5"/></g><g class="cons" data-de="1"><path class="fio" d="M590 160 L800 60"/><polygon class="ponta" points="800.0,60.0 792.0,71.0 786.4,59.3"/></g><g class="cons" data-de="2"><path class="fio" d="M590 160 L800 170"/><polygon class="ponta" points="800.0,170.0 787.7,175.9 788.3,162.9"/></g><g class="cons" data-de="2"><path class="fio" d="M590 160 L800 280"/><polygon class="ponta" points="800.0,280.0 786.4,279.7 792.8,268.4"/></g></svg><i class="pkt cli" style="offset-path:path('M230 160 L340 160');--dur:1.4s;--atraso:0s" data-de="1"></i><i class="pkt cons" style="offset-path:path('M590 160 L800 60');--dur:1.4s;--atraso:0s" data-de="1"></i><i class="pkt cons" style="offset-path:path('M590 160 L800 170');--dur:1.4s;--atraso:0s" data-de="2"></i><i class="pkt cons" style="offset-path:path('M590 160 L800 280');--dur:1.4s;--atraso:0s" data-de="2"></i><div class="nd cli" style="left:0px;top:110px;width:230px;height:100px;" data-de="1"><b>pico de cadastros</b><small>a API responde na hora</small></div><div class="nd fila" style="left:340px;top:110px;width:250px;height:100px;" data-de="1"><b>fila sync-elastic</b><small>acumula as mensagens</small></div><div class="nd cons" style="left:800px;top:20px;width:336px;height:80px;" data-de="1"><b>worker 1</b></div><div class="nd cons" style="left:800px;top:130px;width:336px;height:80px;" data-de="2"><b>worker 2</b></div><div class="nd cons" style="left:800px;top:240px;width:336px;height:80px;" data-de="2"><b>worker 3</b></div><div class="lb prod" style="left:0px;top:250px;width:760px;text-align:center;" data-de="3">o pico virou <b>fila</b>, não queda</div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> A API só <b>despacha o Job</b>: o pico vira <b>fila</b> e a API segue respondendo rápido.</li><li><b>Passo 2.</b> Mais workers na <b>mesma fila</b> (consumidores concorrentes): cada mensagem vai para <b>um</b> deles.</li><li><b>Passo 3.</b> Escala-se o <b>worker</b>, não a API. Quem decide é o <b>autoscaling</b>, alimentado pelas <b>métricas</b> do Prometheus.</li></ol></div>
+    <p class="payoff">Sem observabilidade não existe autoscaling: <b>a métrica é o combustível</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade · entrypoints">
+    <h2>Cada <span class="accent">entrypoint</span> escala sozinho</h2>
+    <table class="data-table" style="font-size:.95rem">
+      <thead><tr><th>Gargalo</th><th>O que escalar</th><th>O que não muda</th></tr></thead>
+      <tbody>
+        <tr><td><b>Muitas requisições HTTP</b></td><td>réplicas do <code>nodeweb</code></td><td>worker e websocket</td></tr>
+        <tr><td><b>Muitos clientes no chat</b></td><td>réplicas do <code>nodewebsocket</code></td><td>API e Jobs</td></tr>
+        <tr><td><b>Fila <code>sync-elastic</code> crescendo</b></td><td>workers <b>dessa fila</b></td><td>a fila <code>save-message</code></td></tr>
+        <tr><td><b>Muitas perguntas à IA</b></td><td>workers da fila <code>assistant</code></td><td>o resto</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px">É o <b>monólito modular</b>: o <b>mesmo código</b>, cinco processos. Dá o que os microsserviços prometem (escalar por parte), <b>sem o custo</b> de vários repositórios e deploys.</p>
+    <p class="payoff">Separar em serviços só quando o monólito deixar de bastar: e é <b>barato decidir</b>, porque as fronteiras já existem.</p>
+  </section>
+  <section class="slide" data-eyebrow="escalabilidade · o banco">
+    <h2>O <span class="accent">banco</span> é o último a escalar</h2>
+    <ul class="points">
+      <li><strong>1 · Cache</strong> (Redis): tira do banco as leituras repetidas.</li>
+      <li><strong>2 · Índice de busca</strong> (Elasticsearch): tira do banco as buscas pesadas.</li>
+      <li><strong>3 · Réplicas de leitura:</strong> cópias do banco só para consultas.</li>
+      <li><strong>4 · Escala vertical</strong> do banco: um maior.</li>
+      <li><strong>5 · Particionar</strong> os dados (<i>sharding</i>): o último recurso, e o mais caro.</li>
+    </ul>
+    <p style="margin-top:14px">API, websocket e worker <b>não têm estado</b>: é ligar mais cópias. O banco <b>guarda o estado</b> e não se replica de graça.</p>
+    <p class="payoff">Cada passo <b>aumenta a complexidade</b>: não otimize cedo demais, mas <b>não feche portas</b> sem saber.</p>
+  </section>
+  <section class="slide" data-eyebrow="disponibilidade">
+    <h2>Cada <span class="accent">nove</span> custa muito mais</h2>
+    <table class="data-table" style="font-size:.95rem">
+      <thead><tr><th>Disponibilidade</th><th>Fora do ar por ano</th><th>Por mês</th></tr></thead>
+      <tbody>
+        <tr><td><b>99%</b></td><td>cerca de 3 dias e 15 horas</td><td>cerca de 7 horas</td></tr>
+        <tr><td><b>99,9%</b></td><td>cerca de <b>8 horas e 45 minutos</b></td><td>cerca de 44 minutos</td></tr>
+        <tr><td><b>99,99%</b></td><td>cerca de <b>52 minutos</b></td><td>cerca de 4 minutos</td></tr>
+        <tr><td><b>99,999%</b></td><td>cerca de <b>5 minutos</b></td><td>cerca de 26 segundos</td></tr>
+      </tbody>
+    </table>
+    <ul class="points" style="margin-top:14px">
+      <li><strong>SPOF:</strong> um Postgres, um RabbitMQ, um Nginx, um MCP: <b>cada um</b> derruba o sistema. A resposta é <b>redundância</b> (réplicas, Multi-AZ), que <b>custa</b>.</li>
+      <li><strong>RPO:</strong> quantos <b>dados</b> aceito perder. <strong>RTO:</strong> quanto <b>tempo</b> aceito ficar fora. Backup nunca restaurado é <b>esperança</b>.</li>
+    </ul>
+    <p class="payoff">Antes de dizer sim a 99,99%: <b>quanto custa a queda</b>, comparado a <b>quanto custa evitá-la</b>?</p>
+  </section>
+  <section class="slide" data-eyebrow="custo">
+    <h2>A nuvem cobra <span class="accent">pelo uso</span></h2>
+    <table class="data-table" style="font-size:.95rem">
+      <thead><tr><th>Serviço</th><th>Cobra por</th></tr></thead>
+      <tbody>
+        <tr><td><b>Máquina virtual · banco gerenciado</b></td><td><b>hora</b> ligada, mesmo sem uso</td></tr>
+        <tr><td><b>Lambda</b></td><td><b>requisição</b> e tempo de execução</td></tr>
+        <tr><td><b>LLM no Bedrock</b></td><td><b>token</b> de entrada e de saída</td></tr>
+        <tr><td><b>S3</b></td><td><b>GB</b> guardado e requisições</td></tr>
+        <tr><td><b>Saída para a internet</b></td><td><b>GB</b> transferido</td></tr>
+      </tbody>
+    </table>
+    <ul class="points" style="margin-top:14px">
+      <li><strong>Esqueceu ligado, pagou.</strong> Configure o <b>alerta de orçamento</b> antes do primeiro recurso.</li>
+      <li><strong>Custo é requisito:</strong> o <code>@ia</code> tem limite por usuário porque <b>cada pergunta custa</b>.</li>
+    </ul>
+    <p class="payoff">Cada serviço cobra de um jeito: quem desenha a arquitetura <b>desenha também a fatura</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="decisões · custo de reversão">
+    <h2>Cada escolha <span class="accent">troca um custo por outro</span></h2>
+    <table class="data-table" style="font-size:.95rem">
+      <thead><tr><th></th><th>Postgres no container</th><th>RDS (gerenciado)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Quem opera</b></td><td>você (backup, patch, <i>failover</i>)</td><td>o provedor</td></tr>
+        <tr><td><b>Dinheiro</b></td><td>menor</td><td>maior</td></tr>
+        <tr><td><b>Tempo de gente</b></td><td>maior</td><td>menor</td></tr>
+        <tr><td><b>Lock-in</b></td><td>baixo</td><td>cresce com recursos exclusivos</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px"><b>Container</b> para processo longo (websocket, worker, MCP); <b>serverless</b> para tráfego irregular. A <b>natureza de cada entrypoint</b> decide, não a moda.</p>
+    <p class="payoff"><b>Custo de reversão</b> na nuvem se chama <b>lock-in</b>. SQL padrão e Dockerfile portável deixam a decisão <b>barata de desfazer</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="resenha">
+    <h2>Resenha: <span class="accent">o que você faria?</span></h2>
+    <ul class="points">
+      <li><strong>Migrar o Postgres para o RDS agora?</strong> Num MVP de 50 usuários? E com 50 mil?</li>
+      <li><strong>O <code>@ia</code>:</strong> Bedrock ou uma LLM nossa? Quem paga, quem opera, e se o provedor cair?</li>
+      <li><strong>Onde está o gargalo</strong> se a sala inteira entrar no chat ao mesmo tempo?</li>
+      <li><strong>O que escalar primeiro:</strong> API, websocket, workers ou banco? Por quê?</li>
+      <li><strong>Monólito modular ou microsserviços:</strong> o que justificaria tirar o websocket de dentro?</li>
+      <li><strong>R$ 100 por mês:</strong> o que você sobe na nuvem e o que <b>não</b> sobe?</li>
+      <li><strong>O cliente pede 99,99%:</strong> o que você responde antes de dizer sim?</li>
+    </ul>
+    <p class="payoff">Não há resposta certa: vale <b>justificar</b> com custo, risco e custo de reversão.</p>
+  </section>
+  <section class="slide" data-eyebrow="resumo">
+    <h2>O que levamos <span class="accent">da aula</span></h2>
+    <ul class="points">
+      <li><strong>Nuvem</strong> é servidor, disco e rede de um provedor, <b>pagos pelo uso</b>. IaaS, PaaS, FaaS, SaaS: quanto você opera. Segurança é <b>compartilhada</b>.</li>
+      <li><strong>O desenho não muda:</strong> cada caixa do compose vira um serviço (S3 + CloudFront, ECS, RDS, ElastiCache, OpenSearch, SQS, CloudWatch).</li>
+      <li><strong>Fronteira e dados</strong> viram sub-rede pública e privada; o banco só aceita o <b>Security Group</b> da aplicação.</li>
+      <li><strong>Escalar na horizontal</strong> exige processo <b>descartável</b>: JWT em cookie e fila dinâmica ajudam; <code>Map</code> em memória e arquivo em disco atrapalham.</li>
+      <li><strong>Cada entrypoint</strong> escala sozinho; a <b>fila amortece o pico</b>; o <b>banco</b> é o último a escalar.</li>
+      <li><strong>Disponibilidade</strong> custa por nove; <b>RPO</b> e <b>RTO</b> dizem quanto dado e quanto tempo você aceita perder.</li>
+      <li><strong>Toda escolha</strong> troca um custo por outro; <b>lock-in</b> é o custo de reversão da nuvem. <b>Configuração manual no console não sobrevive a deploy</b>: vira código (IaC).</li>
+    </ul>
+    
+  </section>
+  <!-- TF -->
+  <section class="slide" data-eyebrow="tf 13 · entrega">
+    <h2>TF da Aula 13: <span class="accent">entrega</span></h2>
+    <ul class="points">
+      <li><strong>Enunciado:</strong> 5 perguntas dissertativas (do <code>docker-compose</code> para a nuvem, fronteira e dados, estado que impede escalar, fila no pico, decisão e custo de reversão), respondidas no <code>tf.md</code></li>
+      <li><strong>Entrega:</strong> como nas aulas anteriores, por <strong>Pull Request</strong> (branch <code>RA-tf-13</code>); o link do TF será o diretório <code>aulas/13</code> no GitHub</li>
+      <li><strong>Link do TF:</strong> <code>https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/13</code></li>
+      <li><strong>Prazo:</strong> a definir (o professor informa em aula)</li>
+    </ul>
+  </section>
+
+</div>
+
+<nav class="hud">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <div class="hud-mid">
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hud-meta">
+      <span><span id="counterCurrent">01</span> / <span id="counterTotal">17</span> — <span id="eyebrowLabel">abertura</span></span>
+      <span class="hint">← → trocam de slide · ↑ ↓ passo a passo · P pausa · T alterna o tema</span>
+    </div>
+  </div>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+<script src="../../../assets/slide-interativo.js"></script>
+<script src="../../../assets/slide-mensageria.js"></script>
+<script src="../../../assets/slide.js"></script>
+<script src="../../../assets/slide-16x9.js"></script>
+</body>
+</html>
