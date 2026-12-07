@@ -12,13 +12,13 @@ https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/13
 ## Objetivo
 
 A Aula 13 foi uma **resenha**: levamos o desenho do projeto para a **nuvem** e
-conversamos sobre **escalabilidade, disponibilidade, custo e custo de reversão**.
+conversamos sobre **escalabilidade, custo, arquitetura x engenharia, Tech Lead x PO e IA**.
 Não há código neste TF: são **5 perguntas dissertativas** para você mostrar que
 entendeu o raciocínio de arquitetura. **O TF não faz parte da Prova 2** (a prova é a
 entrega do projeto em grupo, com regras próprias de entrega).
 
 Releia o `briefing.md` desta aula antes de responder (mapa do `docker-compose`
-para a nuvem, redes, escalabilidade, disponibilidade, custo).
+para a nuvem, redes, escalabilidade, custo, arquitetura x engenharia, Tech Lead x PO, IA).
 
 ## O que o TF pede
 
@@ -48,17 +48,22 @@ O Event `chat:message` guarda o limite de perguntas ao `@ia` num `Map` em memór
 Cite **mais um** estado em memória ou em disco de qualquer projeto que também
 impediria escalar.
 
-### 4. A fila no pico
+### 4. Arquitetura, engenharia e os dois chapéus
 
-Durante um pico de cadastros, a fila `sync-elastic` cresce. Explique **o que a fila
-faz pela API** nessa hora, **como você drenaria a fila mais depressa** e **o que
-não melhoraria** só com mais workers (pense em quem está no fim da linha).
+Escolha **uma decisão** do projeto do curso (por exemplo, separar a fila entre a API e o
+worker, ou o banco na `data-network`). Diga **por que ela é arquitetural** (custo de
+reversão) e **quais dos cinco critérios** (custo, reversibilidade, escalabilidade,
+segurança, manutenção) ela troca por quais. Depois explique **o que é engenharia e o que
+é arquitetura nessa mesma decisão** e responda: **que perguntas faria o PO e que
+perguntas faria o Tech Lead** sobre ela?
 
-### 5. Decisão e custo de reversão
+### 5. IA: codar menos e saber mais
 
-Compare **Postgres no container** e **RDS**. Considere **dinheiro, tempo de gente,
-risco de *lock-in* e custo de reversão**. Recomende uma opção para **um MVP com 50
-usuários** e outra para **um sistema com 100 mil usuários**, justificando as duas.
+Você discorda ou concorda que **a IA vai nivelar o conhecimento**? Defenda a sua posição
+com **um exemplo do projeto** (um pedido vago x um pedido dirigido à IA, como "faz um
+chat" x "crie um Event sem estado que funcione com 3 réplicas"). Diga **o que você deixaria
+a IA escrever** e **o que você mesmo faria** (spec, revisão, decisão), e o que a **ironia
+da automação** diz sobre a sua própria prática.
 
 ## Regras de resposta
 
@@ -109,10 +114,10 @@ GitHub: https://github.com/maria-silva
 3. O estado que impede escalar
 ...
 
-4. A fila no pico
+4. Arquitetura, engenharia e os dois chapéus
 ...
 
-5. Decisão e custo de reversão
+5. IA: codar menos e saber mais
 ...
 ```
 
@@ -159,7 +164,8 @@ termina no Pull Request: **não há formulário**.
 - O `tf.md` tem **nome, RA e GitHub** e as **5 respostas**, numeradas
 - Cada resposta **cita o projeto do curso** (containers, Events, Jobs, filas)
 - A resposta 3 diz **o que acontece com 3 réplicas** e **qual peça corrige**
-- A resposta 5 recomenda **uma opção para o MVP e outra para os 100 mil usuários**
+- A resposta 4 usa **uma decisão real do projeto** e separa **arquitetura de engenharia**
+- A resposta 5 **defende uma posição** sobre a IA com **um exemplo do projeto**
 
 ## Regras gerais
 

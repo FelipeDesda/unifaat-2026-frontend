@@ -95,23 +95,6 @@
     <p style="margin-top:14px">API, websocket e worker <b>não têm estado</b>: é ligar mais cópias. O banco <b>guarda o estado</b> e não se replica de graça.</p>
     <p class="payoff">Cada passo <b>aumenta a complexidade</b>: não otimize cedo demais, mas <b>não feche portas</b> sem saber.</p>
   </section>
-  <section class="slide" data-eyebrow="disponibilidade">
-    <h2>Cada <span class="accent">nove</span> custa muito mais</h2>
-    <table class="data-table" style="font-size:.95rem">
-      <thead><tr><th>Disponibilidade</th><th>Fora do ar por ano</th><th>Por mês</th></tr></thead>
-      <tbody>
-        <tr><td><b>99%</b></td><td>cerca de 3 dias e 15 horas</td><td>cerca de 7 horas</td></tr>
-        <tr><td><b>99,9%</b></td><td>cerca de <b>8 horas e 45 minutos</b></td><td>cerca de 44 minutos</td></tr>
-        <tr><td><b>99,99%</b></td><td>cerca de <b>52 minutos</b></td><td>cerca de 4 minutos</td></tr>
-        <tr><td><b>99,999%</b></td><td>cerca de <b>5 minutos</b></td><td>cerca de 26 segundos</td></tr>
-      </tbody>
-    </table>
-    <ul class="points" style="margin-top:14px">
-      <li><strong>SPOF:</strong> um Postgres, um RabbitMQ, um Nginx, um MCP: <b>cada um</b> derruba o sistema. A resposta é <b>redundância</b> (réplicas, Multi-AZ), que <b>custa</b>.</li>
-      <li><strong>RPO:</strong> quantos <b>dados</b> aceito perder. <strong>RTO:</strong> quanto <b>tempo</b> aceito ficar fora. Backup nunca restaurado é <b>esperança</b>.</li>
-    </ul>
-    <p class="payoff">Antes de dizer sim a 99,99%: <b>quanto custa a queda</b>, comparado a <b>quanto custa evitá-la</b>?</p>
-  </section>
   <section class="slide" data-eyebrow="custo">
     <h2>A nuvem cobra <span class="accent">pelo uso</span></h2>
     <table class="data-table" style="font-size:.95rem">
@@ -130,43 +113,55 @@
     </ul>
     <p class="payoff">Cada serviço cobra de um jeito: quem desenha a arquitetura <b>desenha também a fatura</b>.</p>
   </section>
-  <section class="slide" data-eyebrow="decisões · custo de reversão">
-    <h2>Cada escolha <span class="accent">troca um custo por outro</span></h2>
+  <section class="slide" data-eyebrow="arquitetura x engenharia">
+    <h2>Arquitetura <span class="accent">×</span> Engenharia</h2>
     <table class="data-table" style="font-size:.95rem">
-      <thead><tr><th></th><th>Postgres no container</th><th>RDS (gerenciado)</th></tr></thead>
+      <thead><tr><th></th><th>Engenharia</th><th>Arquitetura</th></tr></thead>
       <tbody>
-        <tr><td><b>Quem opera</b></td><td>você (backup, patch, <i>failover</i>)</td><td>o provedor</td></tr>
-        <tr><td><b>Dinheiro</b></td><td>menor</td><td>maior</td></tr>
-        <tr><td><b>Tempo de gente</b></td><td>maior</td><td>menor</td></tr>
-        <tr><td><b>Lock-in</b></td><td>baixo</td><td>cresce com recursos exclusivos</td></tr>
+        <tr><td><b>Decisão</b></td><td>local, do dia a dia</td><td>estrutural, global</td></tr>
+        <tr><td><b>Se errar</b></td><td>conserto em dias</td><td>conserto em meses</td></tr>
+        <tr><td><b>Pergunta</b></td><td>"como implemento bem?"</td><td>"como organizo para poder mudar?"</td></tr>
+        <tr><td><b>No nosso projeto</b></td><td><code>createEvent</code>, um Service pequeno</td><td>5 entrypoints, 2 redes, fila entre API e worker</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:14px"><b>Container</b> para processo longo (websocket, worker, MCP); <b>serverless</b> para tráfego irregular. A <b>natureza de cada entrypoint</b> decide, não a moda.</p>
-    <p class="payoff"><b>Custo de reversão</b> na nuvem se chama <b>lock-in</b>. SQL padrão e Dockerfile portável deixam a decisão <b>barata de desfazer</b>.</p>
-  </section>
-  <section class="slide" data-eyebrow="resenha">
-    <h2>Resenha: <span class="accent">o que você faria?</span></h2>
-    <ul class="points">
-      <li><strong>Migrar o Postgres para o RDS agora?</strong> Num MVP de 50 usuários? E com 50 mil?</li>
-      <li><strong>O <code>@ia</code>:</strong> Bedrock ou uma LLM nossa? Quem paga, quem opera, e se o provedor cair?</li>
-      <li><strong>Onde está o gargalo</strong> se a sala inteira entrar no chat ao mesmo tempo?</li>
-      <li><strong>O que escalar primeiro:</strong> API, websocket, workers ou banco? Por quê?</li>
-      <li><strong>Monólito modular ou microsserviços:</strong> o que justificaria tirar o websocket de dentro?</li>
-      <li><strong>R$ 100 por mês:</strong> o que você sobe na nuvem e o que <b>não</b> sobe?</li>
-      <li><strong>O cliente pede 99,99%:</strong> o que você responde antes de dizer sim?</li>
+    <ul class="points" style="margin-top:14px">
+      <li><strong>Arquitetura</strong> = decisões <b>difíceis de mudar</b>. O critério é o <b>custo de reversão</b> (na nuvem: <i>lock-in</i>).</li>
+      <li><strong>Cinco critérios:</strong> custo · reversibilidade · escalabilidade · segurança · manutenção. Toda escolha <b>troca um custo por outro</b> (Postgres no container x RDS).</li>
+      <li><strong>Andam juntos:</strong> engenharia sem arquitetura = código bom numa estrutura que ninguém decidiu; arquitetura sem engenharia = diagrama que o código não segue.</li>
     </ul>
-    <p class="payoff">Não há resposta certa: vale <b>justificar</b> com custo, risco e custo de reversão.</p>
+    <p class="payoff">Engenharia é a <b>base sólida</b>; arquitetura é <b>juntar as peças com critério</b>. Quem não decide a estrutura fica com uma <b>por acidente</b>.</p>
+  </section>
+  <section class="slide" data-eyebrow="tech lead x po">
+    <h2>Tech Lead <span class="accent">×</span> PO: dois chapéus</h2>
+    <table class="data-table" style="font-size:.95rem">
+      <thead><tr><th></th><th>PO (Product Owner)</th><th>Tech Lead</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pergunta</b></td><td>o <b>quê</b> e <b>por quê</b>?</td><td><b>como</b>?</td></tr>
+        <tr><td><b>Ouve</b></td><td>o cliente e o negócio</td><td>o time e o código</td></tr>
+        <tr><td><b>Decide</b></td><td>o que entra no MVP e a prioridade</td><td>a arquitetura e a engenharia</td></tr>
+        <tr><td><b>Cuida de</b></td><td>critério de aceite e valor entregue</td><td>qualidade e do que é difícil de mudar</td></tr>
+      </tbody>
+    </table>
+    <ul class="points" style="margin-top:14px">
+      <li><strong>PO:</strong> <b>domínio</b> (DDD), <b>spec</b> com exemplos, <b>MVP</b> como recorte e prazo em <b>faixa</b>.</li>
+      <li><strong>Tech Lead:</strong> <b>repertório</b> (eventos, DDD, spec), escala e custo, revisão e Git, terminal e servidores, automação.</li>
+    </ul>
+    <p class="payoff">Em times pequenos (como o da Prova 2) as <b>duas coisas acontecem juntas</b>: decidir o produto e como construí-lo.</p>
+  </section>
+  <section class="slide" data-eyebrow="resenha · IA">
+    <h2>Codar <span class="accent">menos</span>, saber <span class="accent">mais</span></h2>
+    <div class="w passos " data-passos="3" data-print="3"><div class="msg-stage" style="width:1136px;height:295px"><svg class="fios" viewBox="0 0 1136 295" aria-hidden="true"><g class="ruim" data-de="1"><path class="fio" d="M330 45 L403 45"/><polygon class="ponta" points="403.0,45.0 391.0,51.5 391.0,38.5"/></g><g class="ruim" data-de="1"><path class="fio" d="M733 45 L806 45"/><polygon class="ponta" points="806.0,45.0 794.0,51.5 794.0,38.5"/></g><g class="prod" data-de="2"><path class="fio" d="M330 175 L403 175"/><polygon class="ponta" points="403.0,175.0 391.0,181.5 391.0,168.5"/></g><g class="prod" data-de="2"><path class="fio" d="M733 175 L806 175"/><polygon class="ponta" points="806.0,175.0 794.0,181.5 794.0,168.5"/></g></svg><i class="pkt ruim" style="offset-path:path('M330 45 L403 45');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt ruim" style="offset-path:path('M733 45 L806 45');--dur:1.6s;--atraso:0s" data-de="1"></i><i class="pkt prod" style="offset-path:path('M330 175 L403 175');--dur:1.6s;--atraso:0s" data-de="2"></i><i class="pkt prod" style="offset-path:path('M733 175 L806 175');--dur:1.6s;--atraso:0s" data-de="2"></i><div class="nd ruim" style="left:0px;top:0px;width:330px;height:90px;" data-de="1"><b>pouca base</b><small>pedido: "faz um chat"</small></div><div class="nd ruim" style="left:403px;top:0px;width:330px;height:90px;" data-de="1"><b>resposta genérica</b><small>funciona... até não funcionar</small></div><div class="nd ruim" style="left:806px;top:0px;width:330px;height:90px;" data-de="1"><b>ilusão de competência</b><small>não avisa quando erra</small></div><div class="nd prod" style="left:0px;top:130px;width:330px;height:90px;" data-de="2"><b>muita base</b><small>pedido: Event sem estado, 3 réplicas, Redis com TTL</small></div><div class="nd prod" style="left:403px;top:130px;width:330px;height:90px;" data-de="2"><b>resposta útil</b><small>você revisa, corrige, decide</small></div><div class="nd prod" style="left:806px;top:130px;width:330px;height:90px;" data-de="2"><b>alavanca</b><small>a IA multiplica o que você já sabe</small></div><div class="lb fila" style="left:0px;top:250px;width:1136px;text-align:center;" data-de="3"><b>codar menos</b> ≠ saber menos:  <b>ler, revisar, especificar e decidir</b> viram o trabalho</div></div><div class="w-barra"><button class="p-prev" aria-label="Passo anterior">‹</button><span class="w-n"></span><span class="w-leg"></span><button class="p-next acao" aria-label="Próximo passo">›</button></div><div class="pp-ctl"><button class="pp-play w-btn prim acao" aria-label="Tocar ou pausar">⏸ pausar</button><button class="pp-prev w-btn" aria-label="Passo anterior">‹</button><span class="pp-passos"><button class="pp-b w-btn" data-i="1" aria-label="Ir ao passo 1">1</button><button class="pp-b w-btn" data-i="2" aria-label="Ir ao passo 2">2</button><button class="pp-b w-btn" data-i="3" aria-label="Ir ao passo 3">3</button></span><button class="pp-next w-btn" aria-label="Próximo passo">›</button><span class="pp-dica">P = pausa · ↑ ↓ = passo</span></div><ol class="passos-legendas"><li><b>Passo 1.</b> Escrever código ficou <b>barato</b>. Sem base, a IA devolve o que o <b>prompt vago</b> pediu: algo plausível, não algo certo.</li><li><b>Passo 2.</b> Com <b>arquitetura e engenharia</b> você pede com precisão (e confere). A IA é <b>multiplicador</b>, e <b>acesso não é conhecimento</b>: usá-la como <b>professor</b>, não como <b>proxy</b>.</li><li><b>Passo 3.</b> O trabalho muda: <b>spec, revisão e decisão</b>. Cuidado com a <b>ironia da automação</b>: a base é perecível, se você deixa de fazer, perde.</li></ol></div>
+    <p class="payoff">Pergunta para a turma: <b>se todo mundo tem a mesma ferramenta, o que faz o resultado ser diferente?</b></p>
   </section>
   <section class="slide" data-eyebrow="resumo">
     <h2>O que levamos <span class="accent">da aula</span></h2>
     <ul class="points">
       <li><strong>Nuvem</strong> é servidor, disco e rede de um provedor, <b>pagos pelo uso</b>. IaaS, PaaS, FaaS, SaaS: quanto você opera. Segurança é <b>compartilhada</b>.</li>
-      <li><strong>O desenho não muda:</strong> cada caixa do compose vira um serviço (S3 + CloudFront, ECS, RDS, ElastiCache, OpenSearch, SQS, CloudWatch).</li>
-      <li><strong>Fronteira e dados</strong> viram sub-rede pública e privada; o banco só aceita o <b>Security Group</b> da aplicação.</li>
-      <li><strong>Escalar na horizontal</strong> exige processo <b>descartável</b>: JWT em cookie e fila dinâmica ajudam; <code>Map</code> em memória e arquivo em disco atrapalham.</li>
-      <li><strong>Cada entrypoint</strong> escala sozinho; a <b>fila amortece o pico</b>; o <b>banco</b> é o último a escalar.</li>
-      <li><strong>Disponibilidade</strong> custa por nove; <b>RPO</b> e <b>RTO</b> dizem quanto dado e quanto tempo você aceita perder.</li>
-      <li><strong>Toda escolha</strong> troca um custo por outro; <b>lock-in</b> é o custo de reversão da nuvem. <b>Configuração manual no console não sobrevive a deploy</b>: vira código (IaC).</li>
+      <li><strong>O desenho não muda:</strong> cada caixa do compose vira um serviço; fronteira e dados viram sub-rede pública e privada.</li>
+      <li><strong>Escalar na horizontal</strong> exige processo <b>descartável</b> (<code>Map</code> em memória atrapalha); a <b>fila amortece o pico</b>; o <b>banco</b> é o último a escalar.</li>
+      <li><strong>Arquitetura</strong> = decisões difíceis de mudar (<b>custo de reversão</b>); <strong>engenharia</strong> é a base. Andam juntas.</li>
+      <li><strong>Tech Lead</strong> cuida do <b>como</b>; <strong>PO</strong>, do <b>quê e por quê</b> (domínio, spec, MVP, prazo).</li>
+      <li><strong>Com IA:</strong> codar menos, <b>saber mais</b>. Ela multiplica a base que você tem; spec, revisão e decisão continuam com você.</li>
     </ul>
     
   </section>
@@ -174,7 +169,7 @@
   <section class="slide" data-eyebrow="tf 13 · entrega">
     <h2>TF da Aula 13: <span class="accent">entrega</span></h2>
     <ul class="points">
-      <li><strong>Enunciado:</strong> 5 perguntas dissertativas (do <code>docker-compose</code> para a nuvem, fronteira e dados, estado que impede escalar, fila no pico, decisão e custo de reversão), respondidas no <code>tf.md</code></li>
+      <li><strong>Enunciado:</strong> 5 perguntas dissertativas (do <code>docker-compose</code> para a nuvem, fronteira e dados, estado que impede escalar, arquitetura x engenharia e Tech Lead x PO, e IA: codar menos e saber mais), respondidas no <code>tf.md</code></li>
       <li><strong>Entrega:</strong> como nas aulas anteriores, por <strong>Pull Request</strong> (branch <code>RA-tf-13</code>); o link do TF será o diretório <code>aulas/13</code> no GitHub</li>
       <li><strong>Link do TF:</strong> <code>https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/13</code></li>
       <li><strong>Prazo:</strong> a definir (o professor informa em aula)</li>

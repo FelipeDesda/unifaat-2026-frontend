@@ -21,13 +21,13 @@ Opção do TA:  Vídeo ☐Texto ☒
 
 1 - Introdução
 
-Esta é a **última aula** da disciplina, e ela é **diferente das outras**: é uma **resenha**. **Não cai na Prova 2** (a prova é a entrega do projeto em grupo) e não tem código novo. O objetivo é **conversar** sobre o que fica de tudo o que construímos: onde esse sistema vive quando sai do `docker compose` e vai para a **nuvem**, o que acontece quando o uso **cresce**, o que **quebra** primeiro e quanto isso **custa**.
+Esta é a **última aula** da disciplina, e ela é **diferente das outras**: é uma **resenha**. **Não cai na Prova 2** (a prova é a entrega do projeto em grupo) e não tem código novo. O objetivo é **conversar** sobre o que fica de tudo o que construímos: onde esse sistema vive quando sai do `docker compose` e vai para a **nuvem**, o que acontece quando o uso **cresce**, quanto isso **custa** e o que muda na profissão quando a IA escreve o código.
 
 A tese é a mesma da Aula 12: **quem tem o repertório de servidores entende nuvem mais fácil**. Nuvem não é um assunto novo, é **o mesmo desenho com outro endereço**. O que vocês montaram ao longo do semestre já tem todas as peças: um servidor para os estáticos (Nginx), um para a API (Express), um para os túneis (WebSocket), um para o trabalho pesado (worker), um para a IA (MCP), os dados em volta (Postgres, Redis, Elasticsearch, RabbitMQ), duas redes (fronteira e dados) e observabilidade (Prometheus e Grafana). Na nuvem, **cada caixa desse desenho vira um serviço de um provedor**, e as decisões de arquitetura continuam as mesmas.
 
-A aula tem sete movimentos. Primeiro, **o que é nuvem** (e por que ela é "o computador de outra pessoa"). Segundo, o **mapa do `docker-compose` para a nuvem**, peça por peça. Terceiro, as **redes**: fronteira e dados viram sub-redes pública e privada. Quarto, **escalabilidade**, com exemplos do **nosso código**: o que permite ter várias réplicas e o que impede. Quinto, **disponibilidade, falhas e custo**. Sexto, **decisões e custo de reversão**: gerenciado x próprio, *serverless* x container, o risco de ficar preso a um provedor. Sétimo, a **resenha**: perguntas para a turma debater e os próximos passos de carreira.
+A aula tem oito movimentos. Primeiro, **o que é nuvem** (o "computador de outra pessoa"). Segundo, o **mapa do `docker-compose` para a nuvem**, peça por peça. Terceiro, as **redes**: fronteira e dados viram sub-redes pública e privada. Quarto, **escalabilidade**, com exemplos do **nosso código**. Quinto, **custo**. Sexto, **arquitetura x engenharia**: o que torna uma decisão arquitetural e por que as duas andam juntas. Sétimo, **Tech Lead x PO**, os dois chapéus de quem decide o produto e a construção. Oitavo, a **resenha sobre IA**: com a máquina escrevendo código, **codar menos e saber mais** de arquitetura e de engenharia.
 
-Alguns conceitos vêm da aula de **Arquitetura de Software de Engenharia de Software** (a escalabilidade vertical e horizontal e o **custo de reversão**). Aqui eles voltam **aplicados ao projeto do curso**.
+Os conceitos de arquitetura, engenharia, Tech Lead e PO vêm da aula de **Arquitetura de Software de Engenharia de Software** e voltam aqui **aplicados ao projeto do curso** e ao tema da IA.
 
 2 - Nuvem É o Computador de Outra Pessoa
 
@@ -204,33 +204,9 @@ A parte **sem estado** (API, websocket, worker) escala bem: é só ligar mais c�
 
 Cada passo **aumenta a complexidade**. Como vimos em Engenharia de Software, **não otimize cedo demais** (a otimização prematura é a raiz de todo o mal), **mas também não feche portas sem saber**: ter o cache e o índice como peças separadas é deixar a porta aberta.
 
-5 - Disponibilidade, Falhas e Custo
+5 - Custo na Nuvem
 
-5.1 - Os Noves
-
-**Disponibilidade** é o percentual do tempo em que o sistema responde. Cada "nove" a mais custa **muito** mais:
-
-| Disponibilidade | Tempo fora do ar por ano | Tempo por mês |
-| --- | --- | --- |
-| 99% | cerca de 3 dias e 15 horas | cerca de 7 horas |
-| 99,9% | cerca de **8 horas e 45 minutos** | cerca de 44 minutos |
-| 99,99% | cerca de **52 minutos** | cerca de 4 minutos |
-| 99,999% | cerca de **5 minutos** | cerca de 26 segundos |
-
-Perguntar **"qual disponibilidade o cliente realmente precisa?"** é uma pergunta de arquitetura **e** de dinheiro: sair de 99,9% para 99,99% exige redundância em mais de uma AZ, *failover* automático e muito mais gente de plantão.
-
-5.2 - Ponto Único de Falha
-
-Um **SPOF** (*single point of failure*) é a peça cuja queda derruba o sistema. No projeto do curso, **cada um tem um**: um único container do Postgres, um único RabbitMQ, um único Nginx, um único servidor MCP. A resposta da nuvem é **redundância**: duas réplicas da API, um banco com **standby em outra AZ** (*Multi-AZ*), um balanceador na frente. Cada redundância **custa** e **traz complexidade**, então a pergunta é sempre: **quanto custa a queda desta peça, comparado a quanto custa evitá-la?**
-
-5.3 - Backup, RPO e RTO
-
-- **RPO** (*Recovery Point Objective*): **quantos dados você aceita perder**, medido em tempo. "RPO de 5 minutos" quer dizer que o backup mais recente tem, no máximo, 5 minutos de atraso.
-- **RTO** (*Recovery Time Objective*): **quanto tempo você aceita ficar fora** até voltar. "RTO de 1 hora" quer dizer voltar em até uma hora.
-
-Backup **que nunca foi restaurado** não é backup: é esperança. O teste de restauração faz parte do backup.
-
-5.4 - Custo
+5.1 - Cada Serviço Cobra de um Jeito
 
 A nuvem cobra **pelo uso**, e **cada serviço cobra de um jeito**:
 
@@ -242,66 +218,177 @@ A nuvem cobra **pelo uso**, e **cada serviço cobra de um jeito**:
 | S3 | **GB** guardado e requisições |
 | Saída de dados para a internet | **GB** transferido |
 
-Duas lições práticas: **esqueceu ligado, pagou** (um banco ou uma instância deixados no fim de semana), e **custo é requisito de arquitetura** (o `@ia` com limite por usuário existe porque cada pergunta custa). **Alertas de orçamento** (como o AWS Budgets) existem para o susto chegar **antes** da fatura. Para quem está aprendendo, os provedores costumam oferecer créditos ou uma camada gratuita (confira as condições vigentes) e vale **sempre** configurar o alerta antes de criar o primeiro recurso.
+5.2 - Duas Lições Práticas
 
-6 - Decisões e Custo de Reversão
+**Esqueceu ligado, pagou** (um banco ou uma instância deixados no fim de semana), e **custo é requisito de arquitetura** (o `@ia` com limite por usuário existe porque cada pergunta custa). **Alertas de orçamento** (como o AWS Budgets) existem para o susto chegar **antes** da fatura. Para quem está aprendendo, os provedores costumam oferecer créditos ou uma camada gratuita (confira as condições vigentes) e vale **sempre** configurar o alerta antes de criar o primeiro recurso.
 
-6.1 - O Critério
+6 - Arquitetura x Engenharia
 
-Como vimos em Engenharia de Software: o que torna uma decisão **arquitetural** é o **custo de voltar atrás**. Trocar o nome de uma variável custa segundos; trocar o banco depois de um ano em produção custa meses. Em nuvem, o custo de reversão tem **um nome próprio**: ***lock-in***, o quanto você fica **preso** ao provedor.
+6.1 - Arquitetura: As Decisões Difíceis de Mudar
 
-6.2 - Gerenciado ou Próprio
+Uma definição prática, de **Martin Fowler** e **Ralph Johnson**: **arquitetura é o conjunto de decisões que são difíceis de mudar depois**. Não é o desenho bonito num slide: é a resposta para "como o sistema se divide, onde ficam as fronteiras, quem fala com quem, qual banco, síncrono ou assíncrono, onde mora a regra de negócio".
 
-| | Postgres no container (próprio) | RDS (gerenciado) |
+O critério que separa uma decisão de arquitetura de uma decisão qualquer é o **custo de reversão**: **quanto custa voltar atrás?** Trocar o nome de uma variável custa segundos; trocar o banco depois de um ano em produção custa meses. Em nuvem, o custo de reversão tem um nome próprio: ***lock-in***, o quanto você fica **preso** ao provedor.
+
+```text
+custo de
+reversão
+   ^
+   |                                  * banco de dados
+   |                          * divisão em serviços
+   |                  * fronteiras entre módulos
+   |          * estrutura de pastas
+   |  * nome de variável
+   +--------------------------------------------------> impacto no sistema
+```
+
+Boa parte do trabalho de arquitetura é **transformar decisões irreversíveis em reversíveis**, ou **adiar** as irreversíveis até saber mais. Foi o que o projeto fez ao longo do semestre: Postgres e SQL padrão, Dockerfile portável, regra de negócio nos Services (não nos Controllers). É isso que permite dizer "a gente roda em qualquer lugar".
+
+6.2 - Arquitetura Não é Só Juntar Tecnologias
+
+Dois alunos podem juntar exatamente as mesmas tecnologias, e só um estar fazendo arquitetura: **aquele que sabe por que escolheu e quanto custaria desfazer**. Quem apenas monta faz **integração**; quem projeta faz **arquitetura**. Cada escolha tem um preço em cinco frentes:
+
+| Critério | Pergunta |
+| --- | --- |
+| **Custo** | Quanto custa construir e quanto custa operar? |
+| **Reversibilidade** | Quanto custa voltar atrás? |
+| **Escalabilidade** | O que acontece quando o uso crescer? |
+| **Segurança** | O que um atacante (ou um erro) consegue alcançar? |
+| **Manutenção** | A equipe consegue entender e mudar isso daqui a um ano? |
+
+Um exemplo do nosso projeto: **Postgres no container ou RDS?** O container custa menos dinheiro e mais tempo de gente (backup, patch, *failover* são seus); o RDS faz o contrário; e o custo de reversão é baixo nas duas **se** você usar só SQL padrão. **Nenhuma é melhor sempre: cada escolha troca um custo por outro**, e quem sabe os cinco critérios consegue justificar a sua.
+
+6.3 - Engenharia: a Base Sólida
+
+Engenharia e arquitetura **não são disciplinas separadas**: são dois pontos de um mesmo espectro de decisões.
+
+- **Engenharia** é o corpo de princípios que permite construir software com qualidade: algoritmos e complexidade, estruturas de dados, orientação a objetos, acoplamento e coesão, controle de versão, testes, ambiente de trabalho.
+- **Arquitetura** é a **aplicação desses princípios às decisões estruturais**, as que têm trade-offs reais e são difíceis de desfazer.
+
+| | Engenharia | Arquitetura |
 | --- | --- | --- |
-| **Quem opera** | você (backup, patch, *failover*) | o provedor |
-| **Custo em dinheiro** | menor | maior |
-| **Custo em tempo de gente** | maior | menor |
-| **Portabilidade** | alta: é o Postgres de sempre | alta **se** você usar só SQL padrão |
-| **Risco de lock-in** | baixo | cresce com recursos exclusivos do provedor |
+| Tipo de decisão | Local, do dia a dia | Estrutural, global |
+| Se errar... | Conserto em dias | Conserto em meses |
+| Horizonte | Otimiza o presente | Otimiza o futuro |
+| Pergunta típica | "Como implemento isso bem?" | "Como organizo isso para poder mudar depois?" |
+| No nosso projeto | `createEvent`, um Service pequeno, um Dockerfile | Cinco entrypoints, duas redes, fila entre API e worker |
 
-A mesma lógica vale para o resto: **filas** (RabbitMQ próprio x SQS, que é um serviço exclusivo da AWS e **prende mais**), **busca** (Elasticsearch x OpenSearch), **LLM** (modelo no provedor x modelo em casa, como na Aula 12). **Nenhum é melhor sempre**: cada um **troca um custo por outro**.
+**Engenharia é a base sólida; arquitetura é saber juntar as peças com critério.** Como o engenheiro mecânico, que não aprende "a montar um motor" mas termodinâmica e resistência dos materiais, o profissional de software que sabe os princípios projeta coisas que ainda nem existem; o framework da vez é só o modelo do motor.
 
-6.3 - Serverless ou Container
+6.4 - Por Que os Dois Andam Juntos
 
-| | Container (ECS/Fargate) | Serverless (Lambda) |
+- A arquitetura **emerge** das micro-decisões de engenharia acumuladas, **querendo ou não**. Quem não decide a estrutura acaba tendo uma, só que por acidente.
+- **Engenharia sem visão arquitetural** gera muito código bom dentro de uma estrutura ruim.
+- **Arquitetura sem engenharia** gera diagramas bonitos que o código não respeita. E quando o diagrama diz uma coisa e o sistema faz outra, **o sistema ganha**.
+
+Na engenharia clássica ninguém projeta uma ponte sem pensar em carga, fadiga e fator de segurança. Em software, as perguntas equivalentes são: **o que acontece quando isso quebra? Quanta carga aguenta? O que estou travando com essa escolha? Quanto custaria desfazer?** Foram exatamente as perguntas das seções 3, 4 e 5 desta aula.
+
+7 - Tech Lead x PO: os Dois Chapéus
+
+7.1 - Só os Termos
+
+Metodologias ágeis, como o Scrum, organizam o trabalho em equipe, e esta aula **não vai explicar nenhuma**. Usamos apenas alguns **termos**, como **PO** (*Product Owner*), porque ajudam a nomear o que um profissional de software faz além de programar. O **Tech Lead** não é um papel do Scrum: é um papel comum nas equipes, e vale olhar os dois lado a lado.
+
+| | PO (Product Owner) | Tech Lead |
 | --- | --- | --- |
-| **Bom para** | processo longo (websocket, worker, MCP), tráfego constante | tráfego irregular, tarefas curtas e pontuais |
-| **Custo** | paga enquanto está ligado | paga por execução (zero sem uso) |
-| **Limite** | você gerencia a escala | tempo máximo por execução e partida a frio |
-| **Websocket** | funciona (conexão longa) | exige um serviço de conexões à parte |
+| Pergunta | O **quê** e **por quê**? | **Como**? |
+| Ouve | O cliente e o negócio | O time e o código |
+| Decide | O que entra no MVP e a prioridade | A arquitetura e a engenharia |
+| Cuida de | Critério de aceite e valor entregue | Qualidade e do que é difícil de mudar |
+| Com o time | Prioriza e recorta | Revisa e destrava |
 
-**Repare que o nosso projeto é, em boa parte, de processos longos** (websocket, workers que ficam consumindo fila, MCP), o que os faz casar melhor com **containers**. A API HTTP seria candidata a serverless, se o tráfego for irregular. **A natureza de cada entrypoint decide**, não a moda.
+Em muitos times (e em muitos projetos pequenos, como o de vocês na Prova 2) **as duas coisas acontecem ao mesmo tempo**: é preciso decidir o que o produto deve ser e como ele deve ser construído.
 
-6.4 - Repertório e Reversibilidade
+7.2 - O Chapéu do PO
 
-Duas ideias para levar. Primeiro, **repertório**: o arquiteto conhece as opções (o que cada uma resolve e o que cobra) e **sabe que elas existem** (aula de Engenharia de Software). Segundo, **tornar a decisão barata de reverter**: usar Postgres e SQL padrão, manter o Dockerfile portável, ter a regra de negócio nos Services, **não** nos Controllers. Foi o que o projeto fez ao longo do semestre, e é o que permite dizer "a gente roda em qualquer lugar".
+- **Domínio:** a área de conhecimento do negócio (varejo, saúde, educação). O código de uma loja não é sobre `if` e `for`: é sobre **pedido, frete, estoque, devolução**. Linguagem e framework se aprendem em semanas; **a regra de negócio do cliente leva meses e não está em lugar nenhum além da cabeça das pessoas do negócio**. Quem entende o domínio sabe **o que perguntar** e **o que o cliente esqueceu de dizer**.
+- **DDD** (Eric Evans, 2003): o modelo do software deve refletir o modelo do negócio. Três ideias: **linguagem ubíqua** (cliente e time usam as mesmas palavras, e elas são os nomes das classes), **contexto delimitado** ("cliente" do financeiro não é o "cliente" do suporte) e **regra de negócio no domínio**, em um lugar só.
+- **Spec:** o texto que diz **o que o software deve fazer**: a regra, **exemplos de entrada e saída**, o que está fora do escopo e o critério de aceite. Uma IA, como uma equipe nova, **executa o que está escrito, e não o que estava na sua cabeça**: spec vaga vira código plausível e errado. Teste é spec executável.
+- **MVP** (Eric Ries): a menor versão que já **entrega valor real** e permite **aprender com o uso**. Não é a versão quebrada nem "tudo, só que mais rápido": é um **recorte**, e recortar exige conversar. A pergunta-chave: **"se isso ficar de fora na primeira entrega, o negócio para?"**
+- **Prazo:** estimativa é **faixa, não ponto** ("de 4 a 6 semanas"); a incerteza diminui com o avanço do projeto (cone da incerteza, Steve McConnell); **mais gente não acelera um projeto atrasado** (Lei de Brooks); e, se o prazo aperta, **o escopo cede**, não a qualidade escondida.
 
-7 - Resenha
+```text
+domínio (o que o cliente precisa) --> spec (o que combinamos)
+        --> código (você ou IA) --> teste (a prova de que bate)
+```
 
-7.1 - Perguntas para Debater
+7.3 - O Chapéu do Tech Lead
 
-A segunda metade da aula é **conversa**. Não há resposta certa: o que importa é **justificar**. Cada pergunta tem de ser respondida pensando em **custo, risco e custo de reversão**.
+- **Repertório de arquitetura:** conhecer as opções (o que cada uma resolve e o que cobra) e **saber que existem**: arquitetura orientada a eventos (os nossos Events, Jobs e filas), DDD, desenvolvimento guiado por spec. Sem repertório, só se usa o que já se conhece.
+- **Escalabilidade e custo:** é o chapéu de toda esta aula: o que vira réplica, o que impede escalar, o que a nuvem cobra e o que custa desfazer.
+- **Equipe, código limpo e Git:** o Tech Lead **revisa e destrava**. Código que outra pessoa entende, Pull Request com revisão e decisões registradas valem mais do que um código esperto que só o autor lê.
+- **Terminal e servidores:** quem dominou o terminal, o Docker, as redes e os logs consegue **diagnosticar** quando algo quebra (a base da Aula 12 e das anteriores).
+- **Automação:** o que se faz duas vezes vira script, pipeline ou IaC (seção 3.3). Automatizar sem entender o que se automatiza é a armadilha da seção 8.2.
 
-1. **Vale migrar** o Postgres do container para o RDS **agora**, num MVP com 50 usuários? E com 50 mil?
-2. O **`@ia` do chat** ficaria no Bedrock ou numa LLM própria, numa máquina da faculdade? Quem paga, quem opera, e o que acontece se o provedor sair do ar?
-3. **Onde está o gargalo** do nosso sistema se todos os alunos da sala entrarem no chat ao mesmo tempo? E se todos cadastrarem um usuário ao mesmo tempo?
-4. **O que você escalaria primeiro**: a API, o websocket, os workers ou o banco? Por quê?
-5. **Monólito modular** (nosso projeto) ou **microsserviços**: o que justificaria separar o `_websocket.js` num serviço à parte?
-6. Você tem **R$ 100 por mês** e um projeto novo: o que você sobe na nuvem e o que você **não** sobe?
-7. O cliente pede **99,99%**. O que você **responde**, antes de dizer sim?
-8. **Lock-in** é sempre ruim? Quando vale **ficar preso** a um provedor?
-9. **Configuração manual no console**: quando é aceitável, e o que você faz para não perdê-la no próximo deploy?
+8 - Resenha: IA, Codar Menos e Saber Mais
 
-7.2 - Carreira e Próximos Passos
+8.1 - Escrever Código Ficou Barato
 
-Como a aula não cai na prova, vale a conversa sobre o que **fazer com isso**:
+Sintaxe, código repetitivo e o framework da moda estão virando **commodity**: uma ferramenta de IA gera em segundos o que levava horas. Isso não torna o programador inútil; muda **onde está o valor**. O que continua escasso é:
 
-- **Certificações de entrada** ajudam a organizar o estudo: na AWS, por exemplo, o **Cloud Practitioner** (visão geral) e o **Solutions Architect - Associate** (arquitetura). Servem de **roteiro de estudo**, mais do que de enfeite de currículo.
-- **Aprenda fazendo**: pegue o **projeto da Prova 2** e desenhe como ele ficaria na nuvem (o diagrama é exatamente o mapa da seção 3). Um projeto no seu GitHub, com **diagrama de arquitetura e README que roda**, vale mais que dizer "conheço AWS".
-- **Comece barato e seguro**: crie a conta, **ative o alerta de orçamento antes de tudo**, use sempre o menor recurso e **apague o que não usa mais**.
-- **Aprenda IaC cedo**: um arquivo que recria o ambiente ensina mais do que dez cliques no console.
-- **O repertório vem de cada assunto**: arquitetura não é uma matéria à parte, é o que sobra quando você entende **servidores, redes, dados e custos** de verdade. O curso foi construído para isso.
+- **Entender o problema** que o cliente realmente tem (que quase nunca é o que ele disse na primeira conversa).
+- **Decidir a estrutura** do sistema: fronteiras, quem fala com quem, o que é caro de mudar depois.
+- **Julgar** o que foi gerado: está certo, é seguro, cabe no sistema, a equipe consegue manter?
+
+**Quem tem base consegue avaliar, corrigir e direcionar o que a IA produz; quem não tem apenas aceita ou rejeita no escuro.** A tese da resenha: **codar menos, mas saber mais de arquitetura e de engenharia.**
+
+| | Antes | Cada vez mais |
+| --- | --- | --- |
+| Tempo gasto | Digitando | Entendendo, decidindo, revisando |
+| Gargalo | Escrever | Saber o que pedir e o que aceitar |
+| Habilidade valorizada | Sintaxe | Julgamento e domínio do negócio |
+| Erro típico | Bug de digitação | Estrutura errada que "funciona" |
+
+Um código é **escrito uma vez e lido muitas**. Com a IA, uma pessoa passa a **revisar** muito mais código do que escreve; quem não sabe ler com critério (acoplamento, nomes, responsabilidades, riscos) vira o gargalo ou deixa passar o erro.
+
+8.2 - A Ironia da Automação
+
+Desde 1983 (Lisanne Bainbridge, *Ironies of Automation*): **quanto mais um processo é automatizado, menos as pessoas sabem sobre ele**. O projetista automatiza o que consegue e deixa para a pessoa o **resíduo**: as exceções e os casos difíceis. A pessoa perde a prática, e quando o sistema falha quem assume precisa ser **melhor do que antes**, justamente quando está menos treinada. A base **é perecível**: forma-se fazendo e perde-se deixando de fazer. Por isso a disciplina faz terminal, Git e Docker na mão: o modelo mental se forma **fazendo**, e a automação entra depois, sobre algo que você entende.
+
+8.3 - Opinião do Professor: a IA Não Vai Nivelar o Conhecimento
+
+Ouve-se muito que a IA vai **nivelar** o conhecimento: se todos têm a mesma ferramenta, todos passam a saber o mesmo. **O professor discorda**, e isso é uma opinião, não um consenso: vale discutir.
+
+A história é o primeiro sinal de que a tese é fraca: a promessa **já foi feita** com o buscador, a calculadora, a planilha, os fóruns. Se acesso à informação nivelasse o conhecimento, ele já estaria nivelado há décadas. **Acesso não é conhecimento.** Dois motivos para a IA tender a **ampliar** a diferença:
+
+- **A pessoa vira "proxy" de informação:** a resposta passa por você, mas **não fica** com você. Sem esforço, erro e repetição não se forma conhecimento: muita gente com respostas na mão e pouco conhecimento acumulado (é a ironia da automação aplicada ao estudo; lembra o *Google Effects on Memory*, de Sparrow, Liu e Wegner, 2011).
+- **A IA devolve o que você pede, e o que você pede depende do que você sabe:** a IA é o seu **prompt**, e direcionar exige repertório.
+
+```prompt
+# pedido vago: a IA devolve um sistema qualquer
+faz um sistema de chat
+
+# pedido dirigido: quem sabia o que pedir recebe outra coisa
+crie o Event chat:typing no padrão do createEvent, sem estado em memória,
+para funcionar com 3 réplicas do websocket (contador no Redis com TTL)
+```
+
+A IA recombina o que já existe e **não é criativa**; a decisão e a criação continuam com a pessoa. Ela é um **multiplicador**: quem tem base ganha alavanca; quem não tem ganha a **ilusão de competência**, que é pior, porque não avisa quando está errada. Para ser justo: a IA reduz barreiras de verdade e explica de dez jeitos até um funcionar. O que separa os dois lados é **usá-la como professor ou como proxy**.
+
+8.4 - O Cão de Guarda do Produto
+
+Com a IA escrevendo mais código, **sobra tempo para o produto**, e é aí que os dois chapéus da seção 7 aparecem de verdade: **ouvir o cliente e melhorar o produto** (PO), **escolher a melhor arquitetura e engenharia** para implementá-lo (Tech Lead) e **cobrar terceiros e dependências externas** (uma biblioteca, uma API, um fornecedor) até entregarem, sem prejudicar o produto.
+
+8.5 - Perguntas para Debater
+
+A segunda metade da aula é **conversa**. Não há resposta certa: o que importa é **justificar**.
+
+1. **Se todo mundo tem a mesma ferramenta, o que faz o resultado ser diferente?**
+2. O que **você** deixaria a IA escrever sozinha no projeto da Prova 2, e o que **não** deixaria? Por quê?
+3. Qual **decisão** do nosso projeto é a mais difícil de mudar (custo de reversão)? E qual você tornou barata de mudar?
+4. Postgres no container ou RDS num **MVP com 50 usuários**? E com **100 mil**?
+5. **Onde está o gargalo** se toda a sala entrar no chat ao mesmo tempo? O que você escalaria primeiro?
+6. Você prefere o chapéu de **PO** ou de **Tech Lead**? Dá para vestir os dois ao mesmo tempo?
+7. O cliente pede um prazo impossível. O que **você** corta: escopo, qualidade ou prazo?
+8. A ironia da automação: o que **você** precisa continuar fazendo na mão para não perder a base?
+
+8.6 - Carreira e Próximos Passos
+
+- **Aprenda fazendo**: pegue o **projeto da Prova 2** e desenhe como ele ficaria na nuvem (o diagrama é o mapa da seção 3). Um projeto no seu GitHub, com **diagrama de arquitetura e README que roda**, vale mais que dizer "conheço AWS".
+- **Certificações de entrada** (na AWS, o **Cloud Practitioner** e o **Solutions Architect - Associate**) servem de **roteiro de estudo**, mais do que de enfeite de currículo.
+- **Comece barato e seguro**: **alerta de orçamento antes de tudo**, o menor recurso, e apague o que não usa.
+- **Escreva spec, revise código, pergunte "quanto custa desfazer?"**: é o que a IA não faz por você.
+- **O repertório vem de cada assunto**: arquitetura é o que sobra quando você entende **servidores, redes, dados e custos** de verdade. O curso foi construído para isso.
 
 Questões do TA:
 
@@ -383,37 +470,37 @@ Misturar as alternativas? ( x) Sim (  ) Não
 
 QUESTÃO 5
 
-Um cliente exige disponibilidade de **99,9%** ao ano. Aproximadamente quanto tempo fora do ar isso permite?
+Segundo a definição de Fowler e Johnson usada na aula, o que torna uma decisão **arquitetural**, e como isso se liga à engenharia?
 
-A) Cerca de **8 horas e 45 minutos** por ano.
+A) Ser uma decisão tomada por quem tem o cargo de arquiteto, independentemente do impacto.
 
-B) Cerca de 52 minutos por ano.
+B) Ser uma decisão sobre qual **framework** está na moda no momento.
 
-C) Cerca de 3 dias e 15 horas por ano.
+C) Ser uma decisão que **só aparece em diagramas**, nunca no código.
 
-D) Cerca de 5 minutos por ano.
+D) Ser uma decisão **difícil de mudar depois** (alto **custo de reversão**); a arquitetura é a aplicação dos princípios de engenharia a essas decisões estruturais, e a falta de uma decide a estrutura **por acidente**.
 
-E) Nenhum tempo: 99,9% significa que o sistema nunca cai.
+E) Ser uma decisão **barata de reverter**, como o nome de uma variável.
 
-Gabarito: A
+Gabarito: D
 
 Misturar as alternativas? ( x) Sim (  ) Não
 
 
 QUESTÃO 6
 
-Sobre a escolha entre **Postgres no container** e **RDS** (gerenciado) num projeto novo, a afirmação mais adequada é:
+Sobre os "dois chapéus" **PO** e **Tech Lead** e o papel da IA na profissão, a afirmação mais adequada é:
 
-A) O RDS é sempre a melhor escolha, porque banco gerenciado não tem nenhuma desvantagem.
+A) O PO decide **como** o sistema é construído, e o Tech Lead decide **o que** entra no MVP.
 
-B) O Postgres no container é sempre a melhor escolha, porque custo em dinheiro é o único critério que importa.
+B) Com a IA escrevendo código, a **spec** deixa de importar, porque a máquina descobre sozinha o que o cliente quer.
 
-C) Cada opção **troca um custo por outro**: o RDS tira da equipe a operação (backup, *failover*, patches) e cobra mais em dinheiro; o container custa menos em dinheiro e mais em tempo de gente; e o **custo de reversão** (*lock-in*) é menor quando se usa **apenas SQL padrão**, que funciona nas duas.
+C) A IA **nivela** o conhecimento: com a mesma ferramenta, quem estudou e quem não estudou chegam ao mesmo resultado.
 
-D) Não é possível migrar de um para o outro, porque o formato dos dados é diferente.
+D) O PO cuida do **quê e por quê** (domínio, spec, MVP, prazo) e o Tech Lead do **como** (arquitetura, engenharia, equipe); como a IA devolve o que se pede, **quem tem base e repertório direciona e revisa melhor**, e a IA funciona como multiplicador do que a pessoa já sabe.
 
-E) A escolha não importa, porque o custo de reversão do banco é sempre baixo.
+E) O Tech Lead só escreve código, e o PO só conversa com o cliente, sem nenhuma relação com a arquitetura.
 
-Gabarito: C
+Gabarito: D
 
 Misturar as alternativas? ( x) Sim (  ) Não
