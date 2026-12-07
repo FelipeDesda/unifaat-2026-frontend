@@ -50,6 +50,7 @@ antes de fazer qualquer coisa. É aqui que todo mundo erra.
 - ✅ O PR leva **só um arquivo**: o `entrega.md`, com o **LINK do repositório novo do grupo**, o **nome** e o **RA** de cada integrante
 - ❌ **NÃO coloquem o projeto dentro do PR.** O PR é só o "recibo" da entrega
 - ✅ **UM Pull Request por GRUPO**, aberto pelo **integrante 1**
+- ✅ **Se o grupo repetir o PR** (abrir outro), **vale o ÚLTIMO**
 
 > **O link que vai no `entrega.md` é o link do OUTRO repositório (o do grupo),
 > mesmo o Pull Request sendo aberto no meu repositório de aula.**
@@ -78,7 +79,7 @@ antes de fazer qualquer coisa. É aqui que todo mundo erra.
 ### Parte 1 · O repositório do grupo (todos)
 
 1. **Um** integrante cria o repositório **novo e vazio** no GitHub (sugestão de nome: `prova-2-frontend-TEMA`). **Sem fork.**
-2. O repositório precisa estar **público**. Se for **privado**, o grupo **adiciona o professor** (`luan-tavares`) como colaborador, **antes do prazo**. Repositório que eu não consigo abrir **vale ZERO**
+2. O repositório **TEM de ser PÚBLICO**. Repositório **privado**, ou que eu não consigo abrir, **vale ZERO**
 3. O dono **adiciona os outros integrantes** como colaboradores
 4. O projeto vai para esse repositório, com **commits de todos** os integrantes
 5. **Não commitar** `.env`, `node_modules` nem o `public/` gerado (só o `.env.example`)
@@ -294,7 +295,7 @@ Liste com sinceridade (ou escreva "nada").
 
 Faça este teste **numa pasta nova**, como se fosse a máquina do professor:
 
-- O repositório do grupo abre **sem estar logado** no GitHub (ou o professor está como colaborador)
+- O repositório do grupo abre **sem estar logado** no GitHub (repositório **público**)
 - Clonar o repositório do grupo **numa pasta vazia** e seguir **só o README**, linha por linha
 - `docker compose up -d --build` sobe tudo, sem container em *restarting*
 - O site abre em `http://localhost:8080` e o login do **usuário de teste** funciona
@@ -314,9 +315,9 @@ Faça este teste **numa pasta nova**, como se fosse a máquina do professor:
 - ❌ O projeto inteiro foi colocado **dentro do PR**
 - ❌ A branch do PR não se chama `RA-prova-2`
 - ❌ O PR foi aberto **fora do prazo** (depois de 15/12/2026 às 23:59:59.999)
-- ❌ O repositório do grupo é privado e o professor não tem acesso
+- ❌ O repositório do grupo é **privado** (tem de ser **público**)
 - ❌ O README do repositório do grupo não existe ou **não leva o projeto a subir**
-- ❌ Mais de um PR para o mesmo grupo, ou um PR por pessoa
+- ❌ Um PR por pessoa em vez de um por grupo (se o grupo repetir o PR, **vale o último**)
 
 ## Regras gerais
 

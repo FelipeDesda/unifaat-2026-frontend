@@ -33,7 +33,7 @@ https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/prova-2
 **A entrega é DIFERENTE dos TFs.** Nos TFs vocês fazem *fork* do repositório do professor e trabalham dentro dele. **Na prova NÃO.**
 
 1. **O projeto vai num repositório NOVO, criado por vocês.** O grupo cria **um repositório novo e vazio** no GitHub (**New repository**). **NÃO é fork** do repositório do professor, **NÃO é fork** do repositório do TF, **NÃO é fork** de nada. Pode **copiar arquivos** do projeto do curso para ele (copiar é permitido, *fork* não). **Um repositório por GRUPO**, não um por pessoa.
-2. **A entrega é um Pull Request no repositório do professor, mas o PR NÃO leva o projeto.** O PR é aberto em `luan-tavares/unifaat-2026-frontend`, **como nos TFs**, e leva **só um arquivo**, o `entrega.md`, com o **link do repositório novo do grupo**, o **nome** e o **RA** de cada integrante. **Um PR por GRUPO**, aberto pelo **integrante 1**. **O link do `entrega.md` é o do OUTRO repositório (o do grupo), mesmo o PR sendo aberto no repositório de aula do professor.** Link do repositório do professor no `entrega.md` é entrega **inválida**.
+2. **A entrega é um Pull Request no repositório do professor, mas o PR NÃO leva o projeto.** O PR é aberto em `luan-tavares/unifaat-2026-frontend`, **como nos TFs**, e leva **só um arquivo**, o `entrega.md`, com o **link do repositório novo do grupo**, o **nome** e o **RA** de cada integrante. **Um PR por GRUPO**, aberto pelo **integrante 1**. **Se houver mais de um PR do grupo (repetição), vale o ÚLTIMO.** **O repositório do grupo tem de ser PÚBLICO.** **O link do `entrega.md` é o do OUTRO repositório (o do grupo), mesmo o PR sendo aberto no repositório de aula do professor.** Link do repositório do professor no `entrega.md` é entrega **inválida**.
 3. **O `README.md` do repositório do grupo precisa estar CERTINHO.** O professor clona **só o repositório do grupo** e segue **só o README**, do zero. Se seguir o README e o projeto não subir, a nota cai. **Não existe "no meu computador funciona".**
 
 1.3 - Dois Repositórios, Duas Funções
@@ -48,7 +48,7 @@ https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/prova-2
 
 1.4 - Como Entregar, em Resumo
 
-1. **Criar o repositório novo** do grupo (público, ou privado com `luan-tavares` como colaborador **antes do prazo**: repositório que o professor não consegue abrir **vale ZERO**). Adicionar os outros integrantes como colaboradores. Não commitar `.env`, `node_modules` nem o `public/` gerado.
+1. **Criar o repositório novo** do grupo (**obrigatoriamente PÚBLICO**: repositório privado, ou que o professor não consegue abrir, **vale ZERO**). Adicionar os outros integrantes como colaboradores. Não commitar `.env`, `node_modules` nem o `public/` gerado.
 2. **Escrever o `README.md`** do repositório do grupo no template do link acima (integrantes, como rodar do zero, usuário de teste, portas, como provar cada servidor, diagramas) e **testá-lo numa pasta limpa**.
 3. **O integrante 1 abre o PR**: fork do repositório do professor (**só para abrir o PR**), branch `RA-prova-2` (o RA do integrante 1, por exemplo `1234567-prova-2`), diretório de **mesmo nome** com o `entrega.md`, título `PROVA-2 · RA · Nome`. **Sem a branch com esse nome, a entrega vale ZERO.**
 
@@ -74,9 +74,9 @@ RA: 7654321
 - Projeto inteiro colocado **dentro do PR**.
 - Branch do PR que **não** se chama `RA-prova-2`.
 - Pull Request aberto **depois de 15/12/2026 às 23:59:59.999**.
-- Repositório do grupo **privado** sem acesso do professor.
+- Repositório do grupo **privado** (tem de ser **público**).
 - README do repositório do grupo **inexistente** ou que **não leva o projeto a subir**.
-- **Mais de um PR** para o mesmo grupo, ou um PR por pessoa.
+- **Um PR por pessoa** em vez de um por grupo (se o grupo repetir o PR, **vale o último**).
 
 2 - Introdução
 

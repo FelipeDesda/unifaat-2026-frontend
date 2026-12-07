@@ -5,7 +5,7 @@
 Este arquivo é a descrição do TF. Link deste TF (por extenso):
 https://github.com/luan-tavares/unifaat-2026-frontend/tree/main/aulas/13
 
-**Prazo de entrega: a definir** (o professor informa em aula).
+**Prazo de entrega: 12/12/2026** (sábado).
 
 ---
 
